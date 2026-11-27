@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Investigation Queue{% endblock %}
+{% block page_heading %}Security Operations Center / Investigation Queue{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Investigation Queue</h1>
+        <p>Review security alerts and select an alert for detailed investigation.</p>
+    </div>
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+        <h3>Alerts Awaiting Investigation</h3>
+        <span>{{ alerts|length }} Alerts</span>
+    </div>
+
+    {% if alerts %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Source IP</th>
+                    <th>Event Type</th>
+                    <th>Severity</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for alert in alerts %}
+                <tr>
+                    <td>{{ alert.alert_id }}</td>
+                    <td>{{ alert.source_ip }}</td>
+                    <td>{{ alert.event_type }}</td>
+                    <td>
+                        <span class="severity {{ alert.severity|lower }}">
+                            {{ alert.severity }}
+                        </span>
+                    </td>
+                    <td>{{ alert.risk_score }}/100</td>
+                    <td>{{ alert.status }}</td>
+                    <td>
+                        <a href="{{ url_for('investigation.investigate_alert', alert_id=alert.id) }}"
+                           class="text-link">
+                            Investigate
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Alerts Available</h3>
+        <p>Upload security alerts from Alert Management to begin investigating.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

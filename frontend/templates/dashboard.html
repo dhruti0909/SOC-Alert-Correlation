@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}SOC Dashboard{% endblock %}
+{% block page_heading %}Security Operations Center / Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>SOC Dashboard</h1>
+        <p>Monitor security alerts and identify potential threats.</p>
+    </div>
+    <span class="date-label">Live Security Overview</span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card blue">
+        <div class="stat-icon">🛡</div>
+        <p>Total Alerts</p>
+        <h2>{{ total_alerts|default(48) }}</h2>
+        <span>All detected events</span>
+    </div>
+
+    <div class="stat-card red">
+        <div class="stat-icon">⚠</div>
+        <p>Critical Alerts</p>
+        <h2>{{ critical_alerts|default(12) }}</h2>
+        <span>Immediate attention</span>
+    </div>
+
+    <!-- NEW HIGH RISK CARD -->
+    <div class="stat-card orange">
+        <div class="stat-icon">⬆</div>
+        <p>High Risk</p>
+        <h2>{{ high_alerts|default(0) }}</h2>
+        <span>Prioritized investigation</span>
+    </div>
+
+    <div class="stat-card orange">
+        <div class="stat-icon">◈</div>
+        <p>Medium Risk</p>
+        <h2>{{ medium_alerts|default(15) }}</h2>
+        <span>Needs monitoring</span>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-icon">✓</div>
+        <p>Low Risk</p>
+        <h2>{{ low_alerts|default(21) }}</h2>
+        <span>Normal priority</span>
+    </div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Security Alert Trends</h3>
+                <p>Alert activity over the last 7 days</p>
+            </div>
+            <span class="panel-tag">Weekly</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="alertTrendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Risk Distribution</h3>
+                <p>Alerts classified by risk level</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="riskDistributionChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel recent-alerts">
+    <div class="panel-header">
+        <div>
+            <h3>Recent Security Alerts</h3>
+            <p>Latest events requiring attention</p>
+        </div>
+        <a href="{{ url_for('alerts.alerts_page') }}" class="text-link">
+            View All Alerts →
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Source IP</th>
+                    <th>Threat Type</th>
+                    <th>Severity</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for alert in recent_alerts|default([], true) %}
+                <tr>
+                    <td>{{ alert.alert_id }}</td>
+                    <td>{{ alert.source_ip }}</td>
+                    <td>{{ alert.event_type }}</td>
+                    <td>
+                        <span class="severity {{ alert.severity|lower }}">
+                            {{ alert.severity }}
+                        </span>
+                    </td>
+                    <td>{{ alert.risk_score }}/100</td>
+                    <td>{{ alert.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No recent alerts available. Import sample alerts to get started.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+    window.socRiskData = {
+        critical: {{ critical_alerts|default(0) }},
+        high: {{ high_alerts|default(0) }},
+        medium: {{ medium_alerts|default(0) }},
+        low: {{ low_alerts|default(0) }}
+    };
+
+    window.socTrendData = {{ trend_data|tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+{% endblock %}

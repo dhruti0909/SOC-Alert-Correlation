@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Security Investigation{% endblock %}
+{% block page_heading %}Security Operations Center / Investigation{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Security Investigation</h1>
+        <p>Analyze individual alerts and understand why they were prioritized.</p>
+    </div>
+</div>
+
+{% if alert %}
+
+<div class="investigation-grid">
+
+    <!-- ALERT DETAILS -->
+    <div class="panel alert-details-panel">
+
+        <div class="panel-header">
+            <h3>Alert Details</h3>
+            <span class="severity {{ alert.severity|lower }}">
+                {{ alert.severity }}
+            </span>
+        </div>
+
+        <div class="detail-list">
+
+            <div class="detail-row">
+                <span>Alert ID</span>
+                <strong>{{ alert.alert_id }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Timestamp</span>
+                <strong>{{ alert.timestamp }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Source IP</span>
+                <strong>{{ alert.source_ip }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Username</span>
+                <strong>{{ alert.username }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Threat Type</span>
+                <strong>{{ alert.event_type }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Severity</span>
+                <strong>{{ alert.severity }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Status</span>
+                <strong>{{ alert.status }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Description</span>
+                <strong>{{ alert.description }}</strong>
+            </div>
+
+        </div>
+
+        <!-- STATUS UPDATE -->
+        <div class="status-update-section">
+
+            <h3>Update Investigation Status</h3>
+
+            <form method="POST"
+                  action="{{ url_for('investigation.update_status', alert_id=alert.id) }}">
+
+                <select name="status" required>
+
+                    <option value="New"
+                        {% if alert.status == 'New' %}selected{% endif %}>
+                        New
+                    </option>
+
+                    <option value="Investigating"
+                        {% if alert.status == 'Investigating' %}selected{% endif %}>
+                        Investigating
+                    </option>
+
+                    <option value="Resolved"
+                        {% if alert.status == 'Resolved' %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Update Status
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXPLAINABLE RISK ANALYSIS -->
+    <div class="panel risk-explanation-panel">
+
+        <div class="panel-header">
+            <h3>Explainable Risk Analysis</h3>
+        </div>
+
+        <!-- RISK SCORE -->
+        <div class="risk-score-display">
+
+            <div class="risk-score-circle">
+                <strong>{{ alert.risk_score|default(0) }}</strong>
+                <span>/ 100</span>
+            </div>
+
+            <h3>{{ alert.risk_level|default('Not classified') }}</h3>
+
+            <p>Calculated risk score</p>
+
+        </div>
+
+
+        <!-- RISK FACTOR BREAKDOWN -->
+        <div class="explanation-section">
+
+            <h3>Why was this alert prioritized?</h3>
+
+            <div class="detail-list">
+
+                <!-- SEVERITY -->
+                <div class="detail-row">
+                    <span>Severity</span>
+                    <strong>{{ alert.severity }}</strong>
+                </div>
+
+                <!-- ATTACK BEHAVIOR -->
+                <div class="detail-row">
+                    <span>Attack Behavior</span>
+                    <strong>{{ alert.event_type }}</strong>
+                </div>
+
+                <!-- TARGET -->
+                <div class="detail-row">
+                    <span>Target Account</span>
+                    <strong>{{ alert.username }}</strong>
+                </div>
+
+                <!-- RISK LEVEL -->
+                <div class="detail-row">
+                    <span>Priority</span>
+                    <strong>{{ alert.risk_level }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMMENDATION -->
+        <div class="recommendation-box">
+
+            <h3>💡 Recommended Action</h3>
+
+            <p>
+                {{ alert.recommended_action|default(
+                    'Review the related security events and investigate the source activity.'
+                ) }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="panel empty-state">
+
+    <h3>Alert not selected</h3>
+
+    <p>Select an alert from Alert Management to begin an investigation.</p>
+
+    <a href="{{ url_for('alerts.alerts_page') }}" class="primary-button">
+        View Alerts
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

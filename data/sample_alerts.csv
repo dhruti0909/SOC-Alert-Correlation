@@ -1,0 +1,52 @@
+
+alert_id,timestamp,source_ip,username,event_type,severity,description
+ALT001,2026-11-19 09:10:00,192.168.1.105,admin,Brute Force Attack,Critical,Multiple failed login attempts detected
+ALT002,2026-11-19 09:12:00,192.168.1.105,admin,Unauthorized Access,High,Suspicious login from an unknown device
+ALT003,2026-11-19 09:15:00,10.0.0.25,user1,Port Scan,Medium,Multiple ports scanned on internal server
+ALT004,2026-11-19 09:18:00,172.16.0.10,user2,Malware Detection,Critical,Malicious file detected on endpoint
+ALT005,2026-11-19 09:20:00,192.168.1.105,admin,Brute Force Attack,High,Repeated authentication failures
+ALT006,2026-11-19 09:25:00,10.0.0.30,user3,Normal Login,Low,Successful user authentication
+ALT007,2026-11-19 09:30:00,172.16.0.10,user2,Privilege Escalation,High,Unexpected privilege change detected
+ALT008,2026-11-19 09:35:00,192.168.1.120,user4,SQL Injection,Critical,Possible SQL injection attempt detected
+ALT009,2026-11-19 09:40:00,10.0.0.25,user1,Port Scan,Medium,Repeated network scanning activity
+ALT010,2026-11-19 09:45:00,192.168.1.150,user5,Normal Login,Low,Normal login activity
+ALT011,2026-11-19 09:50:00,192.168.1.105,admin,Unauthorized Access,Critical,Multiple suspicious authentication events
+ALT012,2026-11-19 09:55:00,172.16.0.20,user6,Malware Detection,High,Suspicious executable detected
+ALT013,2026-11-20 10:00:00,192.168.1.105,admin,Brute Force Attack,Critical,Repeated login failures detected
+ALT014,2026-11-20 10:05:00,10.0.0.45,user7,Port Scan,Medium,Scanning activity detected
+ALT015,2026-11-20 10:10:00,172.16.0.10,user2,Malware Detection,High,Malicious executable identified
+ALT016,2026-11-20 10:15:00,192.168.1.105,admin,Unauthorized Access,High,Suspicious access detected
+ALT017,2026-11-20 10:20:00,10.0.0.50,user8,SQL Injection,Critical,Possible SQL injection attempt
+ALT018,2026-11-20 10:25:00,192.168.1.200,user9,Normal Login,Low,Normal user authentication
+ALT019,2026-11-20 10:30:00,172.16.0.10,user2,Privilege Escalation,Critical,Unexpected administrator privilege assignment
+ALT020,2026-11-20 10:35:00,10.0.0.45,user7,Port Scan,Medium,Repeated port scanning activity
+ALT021,2026-11-20 10:40:00,192.168.1.120,user4,SQL Injection,High,Suspicious database query detected
+ALT022,2026-11-20 10:45:00,192.168.1.105,admin,Brute Force Attack,High,Repeated authentication failures
+ALT023,2026-11-20 10:50:00,10.0.0.70,user10,Normal Login,Low,Successful normal login
+ALT024,2026-11-20 10:55:00,172.16.0.20,user6,Malware Detection,Critical,Malicious software detected
+ALT025,2026-11-20 11:00:00,192.168.1.150,user5,Unauthorized Access,High,Unauthorized access attempt
+ALT026,2026-11-20 11:05:00,10.0.0.25,user1,Port Scan,Medium,Network scanning detected
+ALT027,2026-11-20 11:10:00,192.168.1.105,admin,Brute Force Attack,Critical,Repeated suspicious login attempts
+ALT028,2026-11-20 11:15:00,172.16.0.30,user11,Normal Login,Low,Normal login activity
+ALT029,2026-11-20 11:20:00,10.0.0.80,user12,SQL Injection,Critical,Malicious SQL input detected
+ALT030,2026-11-20 11:25:00,172.16.0.10,user2,Privilege Escalation,High,Unexpected privilege modification
+ALT031,2026-11-20 11:30:00,192.168.1.105,admin,Unauthorized Access,Critical,Suspicious account access
+ALT032,2026-11-20 11:35:00,10.0.0.45,user7,Port Scan,Medium,Multiple network ports probed
+ALT033,2026-11-20 11:40:00,192.168.1.180,user13,Normal Login,Low,Normal login detected
+ALT034,2026-11-20 11:45:00,172.16.0.20,user6,Malware Detection,High,Suspicious executable activity
+ALT035,2026-11-20 11:50:00,192.168.1.120,user4,SQL Injection,Critical,Possible database injection attack
+ALT036,2026-11-20 09:10:00,192.168.1.15,admin,Brute Force,High,Repeated login failures against admin account
+ALT037,2026-11-20 09:15:00,192.168.1.20,user1,Phishing,Medium,Suspicious phishing email attachment detected
+ALT038,2026-11-20 09:20:00,10.0.0.15,guest,Malware,Critical,Malicious executable detected on endpoint
+ALT039,2026-11-20 09:25:00,192.168.1.15,admin,Brute Force,High,Additional login failures from same source
+ALT040,2026-11-20 09:30:00,172.16.0.8,user2,Port Scan,Medium,Multiple ports scanned on internal server
+ALT041,2026-11-20 09:35:00,10.0.0.15,guest,Malware,Critical,Additional malware activity from same endpoint
+ALT042,2026-11-20 09:40:00,192.168.1.25,user3,Unauthorized Access,High,Unauthorized access attempt on sensitive resource
+ALT043,2026-11-20 09:45:00,192.168.1.20,user1,Phishing,Medium,Repeated phishing indicators detected
+ALT044,2026-11-20 09:50:00,172.16.0.8,user2,Port Scan,Low,Low intensity scan activity
+ALT045,2026-11-20 09:55:00,10.0.0.22,service,Privilege Escalation,Critical,Possible privilege escalation detected
+ALT046,2026-11-20 10:00:00,192.168.1.25,user3,Unauthorized Access,High,Repeated unauthorized access attempt
+ALT047,2026-11-20 10:05:00,10.0.0.22,service,Privilege Escalation,Critical,Suspicious privileged process activity
+ALT048,2026-11-23 09:10:00,192.168.1.45,admin,Brute Force Login Attempt,Critical,Repeated failed login attempts against administrator account
+ALT049,2026-11-23 09:15:00,10.0.0.21,jsmith,Malware Detection,High,Malicious executable detected on endpoint
+ALT050,2026-11-23 09:20:00,172.16.0.14,root,Unauthorized Access,Critical,Unauthorized access to restricted server

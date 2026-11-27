@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Alert Correlation{% endblock %}
+{% block page_heading %}Security Operations Center / Correlation{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Alert Correlation</h1>
+        <p>Identify related security alerts and suspicious activity patterns.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>Correlated Alert Groups</h3>
+    </div>
+
+    {% if correlation_groups %}
+
+    {% for group in correlation_groups %}
+    <div class="correlation-card">
+
+        <h3>{{ group.group_id }}</h3>
+
+        <div class="detail-list">
+            <div class="detail-row">
+                <span>Source IP</span>
+                <strong>{{ group.source_ip }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Username</span>
+                <strong>{{ group.username or 'Unknown' }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Risk Score</span>
+                <strong>{{ group.risk_score }}/100</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Risk Level</span>
+                <strong>{{ group.risk_level }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Related Alerts</span>
+                <strong>{{ group.alerts|length }}</strong>
+            </div>
+        </div>
+
+        <h4>Related Events</h4>
+
+        <ul>
+            {% for alert in group.alerts %}
+            <li>
+                {{ alert.alert_id }} — {{ alert.event_type }} — {{ alert.severity }}
+            </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    {% endfor %}
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No Correlated Alerts Found</h3>
+        <p>Upload alerts sharing the same source IP to identify correlation patterns.</p>
+    </div>
+
+    {% endif %}
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h3>High-Risk Correlation Groups</h3>
+    </div>
+
+    {% if high_risk_groups %}
+
+    {% for group in high_risk_groups %}
+    <div class="detail-row">
+        <span>{{ group.group_id }} — {{ group.source_ip }}</span>
+        <strong>{{ group.risk_level }} ({{ group.risk_score }}/100)</strong>
+    </div>
+    {% endfor %}
+
+    {% else %}
+
+    <p>No high-risk correlation groups detected.</p>
+
+    {% endif %}
+</div>
+
+{% endblock %}

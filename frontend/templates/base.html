@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SOC Alert AI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+{% if request.endpoint != 'login' %}
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <h2>SOC Alert AI</h2>
+                <span>THREAT ANALYTICS</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('dashboard.dashboard_page') }}"
+               class="nav-link {% if request.endpoint == 'dashboard.dashboard_page' %}active{% endif %}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('alerts.alerts_page') }}"
+               class="nav-link {% if request.endpoint == 'alerts.alerts_page' %}active{% endif %}">
+                <span>♧</span> Alerts
+            </a>
+
+            <a href="{{ url_for('correlation.correlation_page') }}"
+               class="nav-link {% if request.endpoint == 'correlation.correlation_page' %}active{% endif %}">
+                <span>⌘</span> Correlation
+            </a>
+
+            <a href="{{ url_for('investigation.investigation_home') }}"
+               class="nav-link {% if request.endpoint in ['investigation.investigation_home', 'investigation.investigate_alert'] %}active{% endif %}">
+                <span>⌕</span> Investigation
+            </a>
+
+            <a href="{{ url_for('manual_log.add_manual_log') }}"
+               class="nav-link {% if request.endpoint == 'manual_log.add_manual_log' %}active{% endif %}">
+                <span>＋</span> Security Event Ingestion
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="nav-link">
+                <span>⇥</span> Logout
+            </a>
+            <div class="sidebar-footer">SOC Alert AI v1.0</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="page-heading">
+                {% block page_heading %}Security Operations Center{% endblock %}
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-status">
+                    <span class="status-dot"></span> System Online
+                </span>
+
+                <details class="profile-dropdown">
+                    <summary class="profile-trigger">
+                        <span class="profile-avatar">
+                            {{ session.get('username', 'A')[0]|upper }}
+                        </span>
+                        <span class="profile-name">
+                            {{ session.get('username', 'Analyst') }}
+                        </span>
+                        <span class="profile-arrow">⌄</span>
+                    </summary>
+
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <div class="profile-menu-avatar">
+                                {{ session.get('username', 'A')[0]|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ session.get('username', 'Analyst') }}
+                                </strong>
+                                <small>Security Analyst</small>
+                            </div>
+                        </div>
+
+                        <div class="profile-menu-divider"></div>
+
+                        <a href="{{ url_for('logout') }}"
+                           class="profile-menu-link">
+                            <span>⇥</span> Logout
+                        </a>
+                    </div>
+                </details>
+
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</div>
+{% else %}
+    {% block login_content %}{% endblock %}
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

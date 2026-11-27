@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | SOC Alert AI{% endblock %}
+
+{% block login_content %}
+<div class="login-page">
+
+    <div class="login-visual">
+        <div class="login-brand">
+            <span class="brand-icon">🛡</span>
+            <h2>SOC Alert AI</h2>
+        </div>
+
+        <div class="security-illustration">
+            <div class="shield-large">🔐</div>
+            <h1>Intelligent Threat Detection</h1>
+            <p>
+                Correlate security alerts, identify suspicious activities
+                and prioritize threats with explainable risk analysis.
+            </p>
+        </div>
+
+        <div class="login-footer">
+            Monitor &nbsp; • &nbsp; Correlate &nbsp; • &nbsp; Prioritize
+        </div>
+    </div>
+
+    <div class="login-form-section">
+        <div class="login-card">
+
+            <div class="login-heading">
+                <span class="login-small-icon">🛡</span>
+                <h1>Welcome to SOC Alert AI</h1>
+                <p>Sign in to access your security dashboard</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login to Dashboard →
+                </button>
+
+            </form>
+
+            <p class="login-security-note">
+                🔒 Authorized users only
+            </p>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

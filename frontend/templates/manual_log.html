@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Security Event Ingestion{% endblock %}
+
+{% block page_heading %}SOC / Event Management / Manual Ingestion{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Security Event Ingestion</h1>
+        <p>Record and analyze a security event within the SOC environment.</p>
+    </div>
+</div>
+
+<div class="panel manual-log-panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>New Security Event</h3>
+            <p>Enter the security event details below for risk analysis.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('manual_log.add_manual_log') }}">
+
+        <div class="manual-form-grid">
+
+            <!-- Source IP -->
+            <div class="form-group">
+                <label for="source_ip">Source IP Address</label>
+                <input
+                    type="text"
+                    id="source_ip"
+                    name="source_ip"
+                    placeholder="e.g. 192.168.1.45"
+                    required
+                >
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username / Account</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="e.g. admin"
+                    required
+                >
+            </div>
+
+            <!-- Event Category -->
+            <div class="form-group">
+                <label for="event_type">Event Category</label>
+                <input
+                    type="text"
+                    id="event_type"
+                    name="event_type"
+                    placeholder="e.g. Brute Force Login"
+                    required
+                >
+            </div>
+
+            <!-- Severity -->
+            <div class="form-group">
+                <label for="severity">Severity Level</label>
+                <select id="severity" name="severity" required>
+                    <option value="">Select severity</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group full-width">
+                <label for="description">Event Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe the observed security event..."
+                    required
+                ></textarea>
+            </div>
+
+        </div>
+
+        <div class="manual-form-footer">
+            <div class="manual-form-note">
+                <span>🛡</span>
+                <p>Alert ID and timestamp will be generated automatically.</p>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Submit &amp; Analyze Event
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

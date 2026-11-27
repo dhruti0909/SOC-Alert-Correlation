@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Alert Management{% endblock %}
+{% block page_heading %}Security Operations Center / Alerts{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Alert Management</h1>
+        <p>View, search and manage detected security alerts.</p>
+    </div>
+</div>
+
+<div class="panel alert-toolbar">
+
+    <!-- SEARCH FORM -->
+    <form method="GET"
+          action="{{ url_for('alerts.alerts_page') }}"
+          class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by IP, username or threat..."
+            value="{{ request.args.get('search', '') }}">
+
+        <select name="severity">
+            <option value="">All Severities</option>
+
+            <option value="Critical"
+                {% if request.args.get('severity') == 'Critical' %}selected{% endif %}>
+                Critical
+            </option>
+
+            <option value="High"
+                {% if request.args.get('severity') == 'High' %}selected{% endif %}>
+                High
+            </option>
+
+            <option value="Medium"
+                {% if request.args.get('severity') == 'Medium' %}selected{% endif %}>
+                Medium
+            </option>
+
+            <option value="Low"
+                {% if request.args.get('severity') == 'Low' %}selected{% endif %}>
+                Low
+            </option>
+        </select>
+
+        <button type="submit" class="primary-button">Search</button>
+
+    </form>
+
+
+    <!-- CSV UPLOAD FORM -->
+    <form method="POST"
+          action="{{ url_for('alerts.upload_alerts') }}"
+          enctype="multipart/form-data"
+          class="upload-form">
+
+        <label for="csvFile" class="secondary-button">
+            ↑ Upload CSV
+        </label>
+
+        <input
+            type="file"
+            id="csvFile"
+            name="file"
+            accept=".csv"
+            required>
+
+        <button type="submit" class="primary-button">Import</button>
+
+    </form>
+
+</div>
+
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Security Alert Records</h3>
+            <p>Review detected events and their risk classifications.</p>
+        </div>
+
+        <span class="panel-tag">
+            {{ alerts|default([], true)|length }} Records
+        </span>
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Timestamp</th>
+                    <th>Source IP</th>
+                    <th>Username</th>
+                    <th>Threat Type</th>
+                    <th>Severity</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for alert in alerts|default([], true) %}
+
+                <tr>
+                    <td>{{ alert.alert_id }}</td>
+                    <td>{{ alert.timestamp }}</td>
+                    <td>{{ alert.source_ip }}</td>
+                    <td>{{ alert.username }}</td>
+                    <td>{{ alert.event_type }}</td>
+
+                    <td>
+                        <span class="severity {{ alert.severity|lower }}">
+                            {{ alert.severity }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>{{ alert.risk_score }}/100</strong>
+                    </td>
+
+                    <td>
+                        <span class="status-badge">
+                            {{ alert.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a class="table-action"
+                           href="{{ url_for('investigation.investigate_alert', alert_id=alert.id) }}">
+                            View →
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9" class="empty-state">
+                        No alerts found matching your search.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
