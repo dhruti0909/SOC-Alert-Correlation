@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Uploaded files and local data
+uploads/
+*.db
+*.sqlite3
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env.*
+!.env.example
