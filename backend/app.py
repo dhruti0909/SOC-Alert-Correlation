@@ -1,4 +1,6 @@
 
+import os
+
 from flask import redirect, render_template, request, session, url_for
 
 from backend import create_app
@@ -29,7 +31,10 @@ def login():
         username = request.form.get("username")
         password = request.form.get("password")
 
-        if username == "admin" and password == "admin123":
+        if (
+            username == os.environ["ADMIN_USERNAME"]
+            and password == os.environ["ADMIN_PASSWORD"]
+        ):
             session["username"] = username
             return redirect(url_for("dashboard.dashboard_page"))
 

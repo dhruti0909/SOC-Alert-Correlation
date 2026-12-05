@@ -1,4 +1,4 @@
-
+import os
 from pathlib import Path
 from flask import Flask
 from backend.database import db
@@ -13,7 +13,7 @@ def create_app():
         static_folder=str(BASE_DIR / "frontend" / "static")
     )
 
-    app.config["SECRET_KEY"] = "soc-project-secret"
+    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///soc_alerts.db"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
